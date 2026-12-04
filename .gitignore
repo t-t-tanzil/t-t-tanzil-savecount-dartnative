@@ -1,0 +1,11 @@
+.DS_Store
+.idea/
+*.iml
+build/
+.dart_tool/
+local.properties
+pubspec_overrides.yaml
+.env
+.env.*
+*.keystore
+*.jks
