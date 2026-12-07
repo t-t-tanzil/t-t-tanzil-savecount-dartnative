@@ -56,5 +56,7 @@ Confirm on a device before reporting upstream.
   correct).
 - **Likely cause (unverified):** the margin is applied as native layout params on the item view, and
   the re-bind after the uiMode configuration change does not re-apply them.
-- **Next:** reduce to a 20-line repro app (`ListView.builder` + `Card` with margin), then report with
-  before/after screenshots.
+- **Minimal repro (done):** `repros/card_margin_dark/` (one `ListView.builder` of four `Card`s with a
+  margin). Reproduced: all four cards lose left and top margins after the live switch. The same cards
+  in a `Column` are unchanged, so it is tied to `ListView.builder` row re-binding.
+  Screenshots: `media/bugs/repro-*.png`. Ready to report.
