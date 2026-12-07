@@ -52,3 +52,12 @@ dn_calendar, tapped by Taqi, results list checked from a screenshot:
 | 12 | Background with editor open, return, Save → `saved` |
 
 No crashes. All results match the simulator run. Editor field contents were checked by Taqi by eye.
+
+## 2026-12-07 · Android emulator (TaqLens_Pixel, Android 16, Google Play image) · debug builds
+
+- dn_calendar example: launches, the license check passes. Tapping an event button hands off to Google
+  Calendar, which first asks for a Google sign-in on this emulator, so the editor rows are blocked
+  until an account is signed in.
+- Savecount DN: row 1 demo totals pass (€117.99, €1,415.88/yr, 9 active, + $30.00 USD, same as iOS).
+  Row 8 dark mode: a cold start in dark mode passes; **a live light→dark switch loses the header
+  card's margins** (doc issue 5).

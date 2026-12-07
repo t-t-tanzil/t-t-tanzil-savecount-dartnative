@@ -44,3 +44,17 @@ Confirm on a device before reporting upstream.
   `dn create`, but never mentions `dn create --template=plugin`, which writes
   the whole plugin (pubspec block, podspec, Gradle, CMake, JNI bridge,
   example) correctly. It would save new plugin authors the copy-paste.
+
+## 5. Android: a `Card`'s margin is lost after a live light→dark switch [Confirmed on emulator, Android only]
+
+- **Found 2026-12-07**, DartNative 1.10.1, Android 16 emulator (TaqLens_Pixel), debug build of `savecount_dn`.
+- **Repro:** open the Subscriptions list in light mode (header is a `Card` with
+  `margin: EdgeInsets.fromLTRB(16, 12, 16, 8)` as the first row of a `ListView.builder`), then
+  `adb shell cmd uimode night yes`. The card redraws dark but sits at x=0 and ~12dp higher: the left
+  and top margins are gone, the right margin doubles. It stays that way (not a transition frame).
+- **Not affected:** a cold start in dark mode (margins correct), and iOS (simulator, live switch is
+  correct).
+- **Likely cause (unverified):** the margin is applied as native layout params on the item view, and
+  the re-bind after the uiMode configuration change does not re-apply them.
+- **Next:** reduce to a 20-line repro app (`ListView.builder` + `Card` with margin), then report with
+  before/after screenshots.
