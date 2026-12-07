@@ -34,8 +34,21 @@ Simulator language was Spanish; it does not affect the results.
 | 8 | Dark mode | Pass. |
 | 2, 3, 6, 7, 9 | | Not run yet. |
 
-### Real iPhone (iPhone 14 Pro, iOS 27.2.1)
+### Real iPhone (iPhone 14 Pro, iOS 27.2.1) · release build, 2026-12-07
 
-Release builds install and launch. Before a license key was configured, both apps showed DartNative's
-"App Temporarily Unavailable" license screen. With a Community license key set via `dn config`,
-both fetch a launch token. Checklist not yet run on the phone.
+Before a license key was configured, both apps showed DartNative's "App Temporarily Unavailable"
+license screen. With a Community key set via `dn config`, both launch.
+
+dn_calendar, tapped by Taqi, results list checked from a screenshot:
+
+| # | Result |
+|---|---|
+| 1–2 | Timed → `saved` (no eventId, as on the simulator); Timed → `canceled` |
+| 4, 6 | All-day in 3 days → `saved`; 3 days long → `saved` |
+| 7–8 | Monthly on the 31st → `saved` |
+| 9 | Emoji, Arabic and quotes → `saved` |
+| 10 | Double tap → #1 `canceled`, #2 `busy` (run twice, same both times) |
+| — | Empty title → `ArgumentError: must not be empty` |
+| 12 | Background with editor open, return, Save → `saved` |
+
+No crashes. All results match the simulator run. Editor field contents were checked by Taqi by eye.
