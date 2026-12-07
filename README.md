@@ -6,7 +6,7 @@ views, driven from Dart) and once with Flutter. Both share one pure-Dart core
 for the models, the renewal math and the seed data, so the difference you see
 is the UI framework.
 
-Savecount is a real app of mine on the App Store and Google Play. This is a
+Savecount is a real app of mine on Google Play. This is a
 local-only demo of it: no account, no sync, no payments.
 
 | | |
@@ -14,7 +14,7 @@ local-only demo of it: no account, no sync, no payments.
 | `apps/savecount_dn` | The DartNative app |
 | `apps/savecount_flutter` | The Flutter baseline |
 | `packages/savecount_core` | Shared models, billing math, money formatting, seed data (24 tests) |
-| `bench/` | Benchmark scripts and, once measured, the results |
+| `bench/` | Benchmark scripts and results (`bench/RESULTS.md`) |
 | `specs/` | What both apps must do, and how they are measured |
 | `NOTES/` | Every place the two apps differ, and the DartNative doc issues I hit |
 
