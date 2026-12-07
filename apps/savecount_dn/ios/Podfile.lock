@@ -1,0 +1,48 @@
+PODS:
+  - dartnative_ios (1.0.0):
+    - FlexLayout (= 2.0.10)
+  - dartnative_notifications (1.1.0)
+  - dartnative_path_provider (1.0.0)
+  - dartnative_url_launcher (1.0.1)
+  - DartNativeCore (1.0.0)
+  - dn_calendar (0.1.0)
+  - FlexLayout (2.0.10)
+
+DEPENDENCIES:
+  - dartnative_ios (from `.symlinks/plugins/dartnative_ios/ios`)
+  - dartnative_notifications (from `.symlinks/plugins/dartnative_notifications/ios`)
+  - dartnative_path_provider (from `.symlinks/plugins/dartnative_path_provider/ios`)
+  - dartnative_url_launcher (from `.symlinks/plugins/dartnative_url_launcher/ios`)
+  - DartNativeCore (from `DartNative`)
+  - dn_calendar (from `.symlinks/plugins/dn_calendar/ios`)
+
+SPEC REPOS:
+  trunk:
+    - FlexLayout
+
+EXTERNAL SOURCES:
+  dartnative_ios:
+    :path: ".symlinks/plugins/dartnative_ios/ios"
+  dartnative_notifications:
+    :path: ".symlinks/plugins/dartnative_notifications/ios"
+  dartnative_path_provider:
+    :path: ".symlinks/plugins/dartnative_path_provider/ios"
+  dartnative_url_launcher:
+    :path: ".symlinks/plugins/dartnative_url_launcher/ios"
+  DartNativeCore:
+    :path: DartNative
+  dn_calendar:
+    :path: ".symlinks/plugins/dn_calendar/ios"
+
+SPEC CHECKSUMS:
+  dartnative_ios: c5e063a6bc126b1f88144c1c16ff9c200caf1e9e
+  dartnative_notifications: 8aa35474fb3c4695665c27b95f57442a768dda2d
+  dartnative_path_provider: 6ba9009b0d1bbd4cd70c036ff7266916fca2566a
+  dartnative_url_launcher: 0139786a4a780e4983bd95f17e2bdeebae53c8ca
+  DartNativeCore: 225e49d9e35e234bcadc6b81586fc4275a1006ee
+  dn_calendar: 6d1e130b4017660964e29f6f9f46d09499943ba5
+  FlexLayout: ea94491c923485f7f28891cb5b10245d22df380b
+
+PODFILE CHECKSUM: 0eb83f38c0038ca753c95effc43e8a0e67ec8c2c
+
+COCOAPODS: 1.16.2
