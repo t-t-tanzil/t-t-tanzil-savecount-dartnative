@@ -3,7 +3,13 @@
 Each one: where, what happened, what fixed it, and how sure I am.
 Confirm on a device before reporting upstream.
 
-## 1. Plugin template teaches `NewStringUTF` for Dart strings [Likely, needs a device repro]
+## 1. Plugin template teaches `NewStringUTF` for Dart strings [Not reproduced on Android 16: do not report as a crash]
+
+- **Tested 2026-12-07:** fresh `dn create --template=plugin` (DartNative 1.10.1), the README's
+  `textLength` added exactly as written, debug build on an Android 16 emulator (Google Play image).
+  `textLength('a')` = 1, `textLength('😀')` = 2 (correct), no JNI abort, no CheckJNI warning in logcat.
+  Modern ART accepts standard UTF-8 here. Older Android versions are untested. At most this is a
+  portability note for old API levels, not a bug report.
 
 - **Where:** the README that `dn create --template=plugin` writes, "Add a
   function", the `textLength` example (`env->NewStringUTF(text)`).
