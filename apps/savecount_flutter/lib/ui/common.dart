@@ -73,6 +73,7 @@ class SubscriptionRow extends StatelessWidget {
     return Semantics(
       label: '${sub.name}, ${priceLabel(sub)}, ${nextLabel(sub, today)}',
       button: true,
+      excludeSemantics: true,
       child: ListTile(
         onTap: onTap,
         leading: Icon(categoryIcon(sub.category)),

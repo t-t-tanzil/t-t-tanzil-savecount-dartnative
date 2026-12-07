@@ -18,9 +18,10 @@ class SubscriptionsScreen extends StatelessWidget {
   }
 
   Future<void> _delete(BuildContext context, Subscription s) async {
+    // Take the messenger first: the dismissed row's context is gone after the delete.
+    final messenger = ScaffoldMessenger.of(context);
     await store.delete(s);
-    if (!context.mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
+    messenger.showSnackBar(
       SnackBar(
         content: Text('${s.name} deleted'),
         action: SnackBarAction(label: 'Undo', onPressed: () => store.restore(s)),

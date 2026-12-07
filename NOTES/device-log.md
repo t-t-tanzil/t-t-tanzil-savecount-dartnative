@@ -61,3 +61,14 @@ No crashes. All results match the simulator run. Editor field contents were chec
 - Savecount DN: row 1 demo totals pass (€117.99, €1,415.88/yr, 9 active, + $30.00 USD, same as iOS).
   Row 8 dark mode: a cold start in dark mode passes; **a live light→dark switch loses the header
   card's margins** (doc issue 5).
+
+## Savecount DN, Android 16 emulator, 2026-12-07 (second pass)
+
+| # | Step | Result |
+|---|---|---|
+| 2 | Add, edit, delete with undo | Add ✓, edit ✓, delete ✓. Undo ✗: DartNative maps SnackBar to a toast and doesn't wire actions yet (doc issue 6). Also found our own bug: the snackbar was never shown because the code checked the dismissed row's context after the delete; fixed in both apps. |
+| 6 | Largest font (font_scale 2.0) | ✗ Rows in the Subscriptions list are clipped. A plain `ListTile` list in a test app is fine at the same scale, so the cause is in our row (Dismissible + Semantics + Row title) or how DartNative sizes it. Open. Flutter app is fine. |
+| 7 | Screen reader label | Fixed our bug: the row label was read twice (custom label plus the children's text). Added `excludeSemantics: true` in both apps; the accessibility tree now has one label per row. Checked via the accessibility tree, not by listening to TalkBack. |
+| 9 | 1,000 items | Loads; emulator frame stats show ~50% janky frames for DN, but emulator GPU numbers don't mean much. Needs a real phone. |
+| 3, 4 | Reminders | Not tested (no debug "2 minutes ahead" option in the app). |
+| Calendar rows (plugin, Android) | — | Skipped by Taqi (needs a Google sign-in on the emulator). |

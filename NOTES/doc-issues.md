@@ -60,3 +60,13 @@ Confirm on a device before reporting upstream.
   margin). Reproduced: all four cards lose left and top margins after the live switch. The same cards
   in a `Column` are unchanged, so it is tied to `ListView.builder` row re-binding.
   Screenshots: `media/bugs/repro-*.png`. Ready to report.
+- **Also happens without dark mode:** in Savecount, swipe-deleting a row (light mode) made the header
+  card lose the same margins. So the trigger is a list re-bind, not the theme change itself.
+
+## 6. Android: a `SnackBarAction` label is not shown [Confirmed on emulator; behaviour is documented]
+
+- DartNative's `SnackBar` docs say it becomes a native toast, that the action label is shown in the
+  toast text, and that `onPressed` is not wired yet. On Android 16 the toast shows only the content
+  text: the label ("Undo") is missing, so the docs' first half doesn't match.
+- Effect on apps: swipe-to-delete with Undo can't work on DartNative yet. Savecount's delete works,
+  undo doesn't (the Flutter app is unaffected).

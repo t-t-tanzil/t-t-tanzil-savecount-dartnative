@@ -16,7 +16,7 @@ echo "run,first_frame_ms,list_ready_ms" > "$OUT"
 for i in $(seq 1 "$RUNS"); do
   adb shell am force-stop "$PKG"; sleep 2
   adb logcat -c
-  START_MS=$(adb shell 'echo $(($(date +%s%N)/1000000))' | tr -d '\r')
+  START_MS=$(adb shell date +%s%3N | tr -d '\r')
   TOTAL=$(adb shell am start -W -S -n "$ACTIVITY" | awk '/TotalTime/ {print $2}' | tr -d '\r')
   READY=""
   for _ in $(seq 1 50); do
