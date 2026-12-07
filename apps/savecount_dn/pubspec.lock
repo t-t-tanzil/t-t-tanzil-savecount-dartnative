@@ -125,7 +125,7 @@ packages:
     description:
       path: "."
       ref: main
-      resolved-ref: "7ae34029f93528863993e57f64b55ae0dc8217fc"
+      resolved-ref: f94df39b919e63590cb7e4ab901e970a939967e9
       url: "https://github.com/t-t-tanzil/t-t-tanzil-dn_calendar"
     source: git
     version: "0.1.0"
